@@ -1,0 +1,116 @@
+1. Model Training and Saving (Jupyter Notebook)
+What I did: Added code to save trained models and preprocessing pipeline after completing model training in cell 56
+Why: To make models available for production use via FastAPI
+Key files saved:
+
+models/scaler.pkl - StandardScaler for numerical features
+
+models/label_encoders.pkl - LabelEncoders for categorical features
+
+models/feature_columns.pkl - Column order for consistent preprocessing
+
+models/numerical_columns.pkl - List of numerical columns
+
+6 model files: KNN, SVM, Random Forest, Logistic Regression, Decision Tree, AdaBoost
+
+models/model_metrics.pkl - Model performance metrics
+
+
+Why this step: Models trained in Jupyter need to be serialized for use in a web application
+
+--------------------------------------------------------------------------------------------------------------
+
+2. FastAPI Backend Creation
+What I did: Created main.py with REST API endpoints
+Why: To serve machine learning models via HTTP requests and enable web access
+
+Key features implemented:
+
+Model loading with error handling (handled Gradient Boosting compatibility issue)
+
+/predict endpoint for single customer predictions
+
+/predict-batch endpoint for Excel file processing
+
+CORS middleware for React frontend communication
+
+Health check endpoint
+
+Why this approach: FastAPI provides automatic API documentation, type validation, and excellent performance for ML model serving
+
+---------------------------------------------------------------------------------------------
+
+3. React Frontend Setup
+What I did:
+
+Ran npx create-react-app churn-prediction-frontend
+
+Installed additional dependencies: axios and react-dropzone
+
+Why:
+
+Create React App provides a complete development environment
+
+axios for HTTP requests to FastAPI backend
+
+react-dropzone for file upload functionality
+----------------------------------------------------------------------------------------------
+
+4. Component Architecture
+What I did: Created two main components:
+
+SinglePrediction.js - Form-based interface for individual predictions
+
+BatchPrediction.js - File upload interface for bulk predictions
+
+Why: Separation of concerns - different use cases require different UI patterns
+
+---------------------------------------------------------------------------------
+
+Final Testing and Deployment
+What I did: Started both servers (FastAPI on port 8000, React on port 3000)
+Why: Full-stack application requires both backend API and frontend UI running simultaneously
+
+1. FastAPI Backend Server
+Open Terminal 1 (in the main project directory where main.py is located):
+# Navigate to your main project directory
+cd "C:\job\abhishek pal course\churn"
+
+# Start FastAPI server (choose one of these commands)
+uvicorn main:app --reload
+
+Alternative FastAPI commands:
+# Using FastAPI CLI (newer method)
+fastapi dev main.py
+
+# Or using Python module
+python -m uvicorn main:app --reload
+
+# For production (no auto-reload)
+uvicorn main:app --host 0.0.0.0 --port 8000
+
+Backend will run on: http://localhost:8000 (or http://127.0.0.1:8000)[1
+
+
+
+2. React Frontend Server
+Open Terminal 2 (in the React app directory):
+
+# Navigate to your React app directory
+cd "C:\job\abhishek pal course\churn\churn-prediction-frontend"
+
+# Start React development server
+npm start
+
+
+Access Points:
+Frontend UI: http://localhost:3000
+
+Backend API: http://localhost:8000
+
+API Documentation: http://localhost:8000/docs (automatic Swagger UI)
+
+API Health Check: http://localhost:8000/health
+
+
+----------------------------------------------------------------------
